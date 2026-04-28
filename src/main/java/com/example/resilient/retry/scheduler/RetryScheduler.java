@@ -30,11 +30,20 @@ public class RetryScheduler {
                     handlePointRetry(event);
                 } else if ("AUDIT_LOG".equals(event.getTargetType())) {
                     handleAuditRetry(event);
+                } else {
+                    throw new IllegalArgumentException("Unsupported targetType: " + event.getTargetType());
                 }
                 retryEventService.markSuccess(event);
             } catch (Exception e) {
                 retryEventService.markFailure(event, e.getMessage());
-                log.warn("Retry failed. eventId={}, count={}", event.getId(), event.getRetryCount(), e);
+                log.warn(
+                        "Retry failed. eventId={}, targetType={}, count={}, payload={}",
+                        event.getId(),
+                        event.getTargetType(),
+                        event.getRetryCount(),
+                        event.getPayload(),
+                        e
+                );
             }
         }
     }

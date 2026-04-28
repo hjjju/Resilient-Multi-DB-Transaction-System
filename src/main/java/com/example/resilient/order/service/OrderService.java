@@ -45,7 +45,7 @@ public class OrderService {
                     "POINT",
                     saved.getId(),
                     String.format("customerId=%d,orderAmount=%d", saved.getCustomerId(), saved.getOrderAmount()),
-                    e.getMessage()
+                    buildSafeErrorMessage(e)
             );
         }
 
@@ -56,7 +56,7 @@ public class OrderService {
                     "AUDIT_LOG",
                     saved.getId(),
                     "Order created log for orderNo=" + saved.getOrderNo(),
-                    e.getMessage()
+                    buildSafeErrorMessage(e)
             );
         }
 
@@ -69,5 +69,12 @@ public class OrderService {
 
     private String generateOrderNo() {
         return "ORD-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+    }
+
+    private String buildSafeErrorMessage(Exception e) {
+        if (e.getMessage() == null || e.getMessage().isBlank()) {
+            return e.getClass().getSimpleName();
+        }
+        return e.getMessage();
     }
 }

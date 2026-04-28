@@ -113,4 +113,17 @@ class OrderServiceTest {
 
         assertThat(targetTypeCaptor.getAllValues()).containsExactlyInAnyOrder("POINT", "AUDIT_LOG");
     }
+
+    @Test
+    @DisplayName("예외 메시지가 null이어도 주문은 성공하고 RetryEvent가 저장되는 테스트")
+    void createOrderSuccessEvenWhenExceptionMessageIsNull() {
+        doThrow(new RuntimeException((String) null))
+                .when(pointService).savePoint(anyLong(), anyLong(), anyInt());
+
+        CreateOrderResponse response = orderService.createOrder(request);
+
+        assertThat(response.getOrderId()).isEqualTo(10L);
+        verify(retryEventService, times(1))
+                .saveEvent(eq("POINT"), eq(10L), anyString(), eq("RuntimeException"));
+    }
 }
