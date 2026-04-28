@@ -1,0 +1,40 @@
+version: '3.9'
+services:
+  order-db:
+    image: mysql:8.0
+    container_name: order-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: order_db
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app
+    ports:
+      - "3307:3306"
+    command: ["--default-authentication-plugin=mysql_native_password"]
+
+  point-db:
+    image: mysql:8.0
+    container_name: point-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: point_db
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app
+    ports:
+      - "3308:3306"
+    command: ["--default-authentication-plugin=mysql_native_password"]
+
+  log-db:
+    image: mysql:8.0
+    container_name: log-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: log_db
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app
+    ports:
+      - "3309:3306"
+    command: ["--default-authentication-plugin=mysql_native_password"]
