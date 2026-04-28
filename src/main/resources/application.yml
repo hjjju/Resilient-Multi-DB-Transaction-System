@@ -1,0 +1,30 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+
+app:
+  datasource:
+    order:
+      url: jdbc:mysql://localhost:3307/order_db?serverTimezone=UTC&characterEncoding=UTF-8
+      username: app
+      password: app
+      driver-class-name: com.mysql.cj.jdbc.Driver
+    point:
+      url: jdbc:mysql://localhost:3308/point_db?serverTimezone=UTC&characterEncoding=UTF-8
+      username: app
+      password: app
+      driver-class-name: com.mysql.cj.jdbc.Driver
+    log:
+      url: jdbc:mysql://localhost:3309/log_db?serverTimezone=UTC&characterEncoding=UTF-8
+      username: app
+      password: app
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+logging:
+  level:
+    org.hibernate.SQL: debug
